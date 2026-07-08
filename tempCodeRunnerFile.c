@@ -1,11 +1,26 @@
-printf("Enter your age:\n");
-    scanf(" %d", &age);
+# include <stdio.h>
 
-    printf("Enter your gpa:\n");
-    scanf(" %f ", &gpa);
+int main(){
+    //Shopping cart program
+char item[50] = "";
+float price = 0.0f;
+int quantity = 0;
+char currency = 'N$';
+float total = 0.0f;
 
-    printf("Enter your grade:\n");
-    scanf(" %c ", &grade);
+printf("Enter the item name: ");
+fgets(item, sizeof(item), stdin);
 
-    printf("Enter your name:");
-    scanf(" %s ", name);
+printf("what is the price for each item? ");
+scanf("%f", &price);
+
+printf("How many items do you want to buy? ");
+scanf("%d", &quantity);
+
+total = price * quantity;
+printf("%f", total);
+
+
+
+    return 0;
+}

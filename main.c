@@ -1,38 +1,31 @@
 # include <stdio.h>
 
 int main(){
+    //Shopping cart program
+char item[50] = "";
+float price = 0.0f;
+int quantity = 0;
+char currency[3] = "N$";
+float total = 0.0f;
 
-    int  marks[5];
-    char names[5][50];
+printf("Enter the item name: ");
+fgets(item, sizeof(item), stdin);
+//fgets is used to read a string from the user input, including spaces, and store it in the item variable. It reads up to sizeof(item) - 1 characters and adds a null terminator at the end.
+//The reason we use fgets instead of scanf is because scanf stops reading input at the first whitespace character, so if the user enters an item name with spaces, only the first word will be stored in the item variable. fgets allows us to read the entire line of input, including spaces.
 
-names[0] = "John";
-names[1] = "Sarah";
-names[2] = "Jessica";
-names[3] = "Martha";
-names[4] = "Wilhelmina";
+printf("what is the price for each item? ");
+scanf("%f", &price);
 
+printf("How many items do you want to buy? ");
+scanf("%d", &quantity);
 
-for (int i = 0; i < 5; i++) {
-    // ask for name
-    //ask for mark
-   // printf("name[0] %d\n", i+1);
-   // printf("name[1] %d\n", i+1);
-    //printf("name[2] %d\n", i+1);
-   // printf("name[3] %d\n", i+1);
-    //printf("name[4] %d\n");
-    // this format is wrong because that's not how loops work and we are repeating the same idea 5 times
+total = price * quantity;
+printf("%s%.2f\n", currency, total);
+//the format specifier for char is %c, and it only prints one character, so the reason our out put for total was just N is because we used %c instead of %s (which is for strings) for the currency variable.
 
+printf("You have purchased %d %s for a total of %s%.2f\n", quantity, item, currency, total);
 
-// correct solution
-printf("Enter name for student %d:", i + 1);
-
-
-
-}
-
-
-
+printf("Thank you for shopping with us!\n");
 
     return 0;
 }
-
